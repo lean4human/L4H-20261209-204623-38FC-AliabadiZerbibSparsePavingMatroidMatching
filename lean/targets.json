@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204623-38FC-AliabadiZerbibSparsePavingMatroidMatching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Under these hypotheses, must $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there exist an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+          "title": "Matching to a sparse paving matroid over a torsion-free abelian group (Aliabadi–Zerbib, Question 2.7)",
+          "value": "Corollary 2.5 gives matching when the target ground set has at least two more elements. Question 2.7 asks whether every source basis has a matched target basis in the two remaining size cases over torsion-free groups."
+        },
+        "zh": {
+          "statement": "在上述假设下，$M$ 是否一定能匹配到 $N$？即对 $M$ 的每一组有序基 $(a_1,\\ldots,a_n)$，是否都存在 $N$ 的一组有序基 $(b_1,\\ldots,b_n)$，使得对每个 $1\\le i\\le n$ 都有 $a_i+b_i\\notin E(M)$？",
+          "title": "无挠阿贝尔群上匹配到稀疏铺砌拟阵（Aliabadi–Zerbib，问题 2.7）",
+          "value": "推论 2.5 给出目标基集至少多两个元素时的匹配结论。问题 2.7 在无挠群上的其余两种基集大小关系中追问，每组源拟阵的基是否均有匹配的目标拟阵的基。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi",
+          "Shira Zerbib"
+        ],
+        "locator": "arXiv:2202.07719v3, §2, Question 2.7, p. 5. See §1.2, p. 2, for the matroid conventions, sparse paving and Definition 1.3(1)–(2).",
+        "path": "README.md",
+        "prior_credit": "Mohsen Aliabadi and Shira Zerbib pose the full question in §2, p. 5. The cited TrureTuring declaration refutes the universal assertion using the equal-cardinality case over the integers.",
+        "revision": "fee748e38559f18b6846bc06a47a2cba2e0128f2",
+        "sha256": "36ce2c2598669dde102a2c2463db74000408ea5054871aeebc9e02d4559d2d2d"
+      },
+      "state": "preparing",
+      "target_digest": "21079bb827081ce8745b6969afe01beea652b66764d2318af62d45d8faec4eac"
+    }
+  }
 }
