@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a torsion-free abelian group, written additively.",
+      "id": "group",
+      "lean_fragment": "∀ (G : Type) [AddCommGroup G] [IsAddTorsionFree G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M$ and $N$ be finite loopless matroids on ground sets $E(M),E(N)\\subseteq G$",
+      "id": "finite-loopless-ground",
+      "lean_fragment": "(M N : Matroid G),\n    M.Finite → N.Finite → M.Loopless → N.Loopless →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of the same rank $n>0$.",
+      "id": "rank",
+      "lean_fragment": "0 < M.eRank → M.eRank = N.eRank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rank-$r$ matroid is paving if each $(r-1)$-element subset of its ground set is independent.",
+      "id": "paving",
+      "lean_fragment": "∀ X ⊆ M.E, X.encard + 1 = M.eRank → M.Indep X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid is sparse paving if it and its dual are both paving.",
+      "id": "sparse-paving",
+      "lean_fragment": "AliabadiZerbibQ27.IsPaving M ∧ AliabadiZerbibQ27.IsPaving M✶",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $N$ is sparse paving",
+      "id": "sparse-target",
+      "lean_fragment": "AliabadiZerbibQ27.IsSparsePaving N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$0\\notin E(N)$",
+      "id": "zero",
+      "lean_fragment": "(0 : G) ∉ N.E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "either $\\lvert E(M)\\rvert+1=\\lvert E(N)\\rvert$ or $\\lvert E(M)\\rvert=\\lvert E(N)\\rvert$.",
+      "id": "cardinality",
+      "lean_fragment": "(M.E.ncard + 1 = N.E.ncard ∨ M.E.ncard = N.E.ncard) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there exist an ordered basis $(b_1,\\ldots,b_n)$ of $N$",
+      "id": "ordered-bases",
+      "lean_fragment": "∀ n : ℕ, ∀ a : Fin n → G, Function.Injective a → M.IsBase (Set.range a) →\n    ∃ b : Fin n → G, Function.Injective b ∧ N.IsBase (Set.range b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+      "id": "sum-exclusion",
+      "lean_fragment": "∀ i, a i + b i ∉ M.E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under these hypotheses, must $M$ be matched to $N$?",
+      "id": "universal-conclusion",
+      "lean_fragment": "(0 : G) ∉ N.E → AliabadiZerbibQ27.IsMatchedTo M N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fee748e38559f18b6846bc06a47a2cba2e0128f2",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the positive universal assertion in Question 2.7, using finite loopless matroids, the source definition of sparse paving, and the ordered-basis matching relation. The fixed TrureTuring declaration result refutes it in the equal-cardinality case.",
+      "credit": "Mohsen Aliabadi and Shira Zerbib pose Question 2.7 in arXiv:2202.07719v3 (13 February 2024), page 5. The later TrureTuring refutation is recorded at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, declaration D5.S3.Combinatorics.Matroids.AliabadiZerbibMatroidMatching.result.",
+      "motivation": "Corollary 2.5 in the paper gives a matching criterion when the target has at least two more ground elements. Question 2.7 asks about the two remaining ground-size alternatives for torsion-free abelian groups.",
+      "statement": "Under these hypotheses, must $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there exist an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+      "title": "Matching to a sparse paving matroid over a torsion-free abelian group (Aliabadi–Zerbib, Question 2.7)"
+    },
+    "zh": {
+      "contribution": "冻结目标登记问题 2.7 的肯定全称命题，保留有限无自环、共同正秩、目标稀疏铺砌、两种基集大小关系和逐项匹配定义。固定 TrureTuring 声明给出等基集大小情形的否证。",
+      "credit": "Mohsen Aliabadi 与 Shira Zerbib 在 arXiv:2202.07719v3（2024 年 2 月 13 日）第 5 页提出问题 2.7。后续否证对应 TrureTuring 固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 D5.S3.Combinatorics.Matroids.AliabadiZerbibMatroidMatching.result。",
+      "motivation": "原文推论 2.5 给出目标基集至少多两个元素时的匹配结论。问题 2.7 追问无挠阿贝尔群上基集大小相差一或相等的两种剩余情形。",
+      "statement": "在上述假设下，$M$ 是否一定能匹配到 $N$？即对 $M$ 的每一组有序基 $(a_1,\\ldots,a_n)$，是否都存在 $N$ 的一组有序基 $(b_1,\\ldots,b_n)$，使得对每个 $1\\le i\\le n$ 都有 $a_i+b_i\\notin E(M)$？",
+      "title": "无挠阿贝尔群上匹配到稀疏铺砌拟阵（Aliabadi–Zerbib，问题 2.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204623-38FC-AliabadiZerbibSparsePavingMatroidMatching",
+  "review_scope": {
+    "boundary_cases": "Positive common rank excludes rank-zero matching. Rank one is allowed, dual rank zero is handled by the empty class of subsets satisfying the paving size equation, and both ground cardinality alternatives are retained. Source and target may coincide.",
+    "correspondence": {
+      "conclusion": "For each ordered source basis there exists an ordered target basis of the same length whose coordinatewise sums avoid M.E. The target asserts this universally subject to the stated assumptions.",
+      "correspondence": "All source clauses are mapped to literal frozen README excerpts and literal Target.lean fragments. Finite ranks and cardinalities justify the eRank and ncard expressions, and the zero-based Fin enumeration represents the paper one-based indices.",
+      "definitions": "IsPaving expresses independence of each ground subset of size one less than rank. IsSparsePaving conjoins this for a matroid and its dual. Injective enumerations with base ranges and all coordinatewise sums outside M.E implement ordered-basis matching.",
+      "hypotheses": "The frozen target quantifies over torsion-free additive abelian groups, finite loopless matroids over the group, equal positive rank, sparse paving N, target zero exclusion, and the disjunction of unit ground-size gap and equal sizes.",
+      "reviewer": "site-review-Q9uFDR12_ygojXFJtKkLeuutaLKVVxHAo2d13ei7jwo",
+      "scope": "The complete Question 2.7 combines both cardinality alternatives over torsion-free abelian groups. The fixed upstream claim uses G : Type and identical definitions. The equal-cardinality refutation settles this combined proposition. The unit-gap branch remains a separately posed scope for investigation.",
+      "source_statement": "Question 2.7, page 5 of arXiv:2202.07719v3, asks whether every eligible M is matched to N. Definition 1.3 and the matroid conventions on page 2 provide the meaning of matching and its standing assumptions."
+    },
+    "dependencies": "Target imports Mathlib only and defines the paper predicates locally. The cited TrureTuring result at its full SHA has type ¬ claim, with claim and all source predicates definitionally corresponding to the frozen target after unfolding. Elaboration and theorem verification are assigned to the service and topic CI.",
+    "domains": "G is an arbitrary Type carrying AddCommGroup and IsAddTorsionFree, matching the fixed upstream universe. Both matroid grounds are finite subsets of G. Since the union of the grounds is finite, any instance can be transported to the countable subgroup it generates, retaining membership, sums, matroid bases and all stated hypotheses. Thus restricting the ambient carrier to Type preserves the finite-data mathematical scope.",
+    "nonvacuity": "The fixed result constructs rank-two equal-ground matroids over the integers, meets all assumptions and denies the existence of a matched target basis for a chosen source basis. The fixed archive explicitly records that witness.",
+    "preparer": "site-publication-fee748e38559f18b6846bc06a47a2cba2e0128f2",
+    "reviewer": "site-review-Q9uFDR12_ygojXFJtKkLeuutaLKVVxHAo2d13ei7jwo",
+    "source_sha256": "36ce2c2598669dde102a2c2463db74000408ea5054871aeebc9e02d4559d2d2d",
+    "target_digest": "21079bb827081ce8745b6969afe01beea652b66764d2318af62d45d8faec4eac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi",
+      "Shira Zerbib"
+    ],
+    "locator": "arXiv:2202.07719v3, §2, Question 2.7, p. 5. See §1.2, p. 2, for the matroid conventions, sparse paving and Definition 1.3(1)–(2).",
+    "path": "README.md",
+    "prior_credit": "Mohsen Aliabadi and Shira Zerbib pose the full question in §2, p. 5. The cited TrureTuring declaration refutes the universal assertion using the equal-cardinality case over the integers.",
+    "revision": "fee748e38559f18b6846bc06a47a2cba2e0128f2",
+    "sha256": "36ce2c2598669dde102a2c2463db74000408ea5054871aeebc9e02d4559d2d2d"
+  },
+  "source_digest": "36ce2c2598669dde102a2c2463db74000408ea5054871aeebc9e02d4559d2d2d",
+  "sources": {
+    "README.md": {
+      "sha256": "36ce2c2598669dde102a2c2463db74000408ea5054871aeebc9e02d4559d2d2d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A matroid is paving if each ground subset of size one less than its rank is independent. -/\ndef AliabadiZerbibQ27.IsPaving {G : Type*} (M : Matroid G) : Prop :=\n  ∀ X ⊆ M.E, X.encard + 1 = M.eRank → M.Indep X\n\n/-- A matroid is sparse paving when it and its dual are both paving. -/\ndef AliabadiZerbibQ27.IsSparsePaving {G : Type*} (M : Matroid G) : Prop :=\n  AliabadiZerbibQ27.IsPaving M ∧ AliabadiZerbibQ27.IsPaving M✶\n\n/-- Ordered bases are matched when their coordinatewise sums avoid the source ground set. -/\ndef AliabadiZerbibQ27.BasesMatched {G : Type*} [AddCommGroup G]\n    (M : Matroid G) {n : ℕ} (a b : Fin n → G) : Prop :=\n  ∀ i, a i + b i ∉ M.E\n\n/-- Every ordered source basis has a matched ordered target basis. -/\ndef AliabadiZerbibQ27.IsMatchedTo {G : Type*} [AddCommGroup G]\n    (M N : Matroid G) : Prop :=\n  ∀ n : ℕ, ∀ a : Fin n → G, Function.Injective a → M.IsBase (Set.range a) →\n    ∃ b : Fin n → G, Function.Injective b ∧ N.IsBase (Set.range b) ∧\n      AliabadiZerbibQ27.BasesMatched M a b\n\n/-- The universal matching assertion in Aliabadi and Zerbib's Question 2.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [IsAddTorsionFree G] (M N : Matroid G),\n    M.Finite → N.Finite → M.Loopless → N.Loopless →\n    0 < M.eRank → M.eRank = N.eRank → AliabadiZerbibQ27.IsSparsePaving N →\n    (M.E.ncard + 1 = N.E.ncard ∨ M.E.ncard = N.E.ncard) →\n    (0 : G) ∉ N.E → AliabadiZerbibQ27.IsMatchedTo M N\n",
+    "state": "preparing",
+    "target_digest": "21079bb827081ce8745b6969afe01beea652b66764d2318af62d45d8faec4eac"
+  },
+  "target_id": "proposition"
+}
